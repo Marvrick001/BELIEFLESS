@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beliefless Game</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Firebase v8 SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+  <div class="game-wrapper" id="arcade">
+    <canvas aria-label="Beliefless Game" id="game" width="400" height="600"></canvas>
+    <div class="hud">
+      <div aria-live="polite" id="score">0</div>
+      <div id="highscore">Best: 0</div>
+    </div>
+    <p class="hint">Tap/press/space to float. Dodge other coins. Score points.</p>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal hidden" id="leaderboardModal">
+    <div class="modal-inner">
+      <button class="close" onclick="hideLeaderboard()">×</button>
+      <h3>Your Score: <span id="finalScore">0</span></h3>
+      <h3>Leaderboard</h3>
+      <ul id="leaderboardList"></ul>
+    </div>
+  </div>
+
+  <!-- Game Script -->
+  <script src="game.js"></script>
+</body>
+</html>
