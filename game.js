@@ -39,6 +39,7 @@ function loadLeaderboard() {
     console.log("Firebase not available, leaderboard skipped");
     return;
   }
+
   db.collection("leaderboard")
     .orderBy("score", "desc")
     .limit(10)
@@ -282,4 +283,5 @@ function hideLeaderboard(){
 
 
   requestAnimationFrame(update);
+
 })();
