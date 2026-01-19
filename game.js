@@ -23,14 +23,30 @@ const playerName = user?.username || user?.first_name || "Guest";
 
 // --- Leaderboard Functions ---
 function saveScore(score) {
-  if (!db) {
-    console.log("Firebase not available, score:", score);
+  if (!db || !user?.id) {
+    console.log("Firebase not available or Telegram ID missing");
     return;
   }
-  db.collection("leaderboard").add({
-    name: playerName,
-    score: score,
-    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+
+  const playerId = String(user.id); // use Telegram ID as doc ID
+  const playerRef = db.collection("leaderboard").doc(playerId);
+
+  playerRef.get().then(doc => {
+    if (!doc.exists) {
+      playerRef.set({
+        name: playerName,
+        score: score,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } else {
+      const data = doc.data();
+      if (score > data.score) {
+        playerRef.update({
+          score: score,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+    }
   });
 }
 
@@ -285,3 +301,4 @@ function hideLeaderboard(){
   requestAnimationFrame(update);
 
 })();
+
